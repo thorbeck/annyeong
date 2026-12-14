@@ -257,6 +257,8 @@ npm run build
 
 The production build uses relative asset paths. Deploy the contents of `dist/` to the GitHub Pages repository subpath or to another static host.
 
+This repository includes a GitHub Actions workflow that builds and deploys to GitHub Pages on pushes to `main`.
+
 ## Non-goals
 
 Annyeong is not intended to become:
