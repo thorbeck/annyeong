@@ -38,33 +38,6 @@ It exists to reduce the friction of connecting with people in the real world, wi
 - Offline access.
 - Manual input as a universal fallback.
 
-### Planned
-
-- Additional social platforms.
-- Multiple contact methods.
-- Shareable contact cards.
-- Self-contained profile URLs.
-- vCard generation and export.
-- Local data import and export.
-- Native outbound sharing.
-
-## Planned platform support
-
-| Platform | Contact information |
-| --- | --- |
-| Instagram | Username or profile URL |
-| Snapchat | Username or profile URL |
-| KakaoTalk | KakaoTalk ID or shared profile URL |
-| GitHub | Username or profile URL |
-| Telegram | Username or profile URL |
-| TikTok | Username or profile URL |
-| WhatsApp | International phone number |
-| Custom | User-defined URL |
-
-Platform integrations should use public profile identifiers and URLs rather than authenticated APIs.
-
-Not every platform provides a public profile URL. Support platform-specific identifiers and sharing mechanisms where appropriate.
-
 ## Technical principles
 
 ### Web standards first

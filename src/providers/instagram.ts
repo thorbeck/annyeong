@@ -22,8 +22,19 @@ const RESERVED_PATHS = new Set([
   'reels',
   'stories',
   'tv',
+  '_u',
   'web',
 ]);
+
+function normalizeInstagramDeepLink(parsed: URL): InstagramProfile | null {
+  const hostname = parsed.hostname.toLowerCase();
+  if (hostname !== 'user') return null;
+
+  const username = parsed.searchParams.get('username');
+  if (!username) return null;
+
+  return normalizeUsername(username);
+}
 
 export function normalizeInstagramInput(input: string): InstagramProfile | null {
   const trimmed = input.trim();
@@ -45,6 +56,10 @@ export function normalizeInstagramInput(input: string): InstagramProfile | null 
     return null;
   }
 
+  if (parsed.protocol === 'instagram:' || parsed.protocol === 'ig:') {
+    return normalizeInstagramDeepLink(parsed);
+  }
+
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
   if (parsed.username || parsed.password || parsed.port) return null;
 
@@ -58,8 +73,15 @@ export function normalizeInstagramInput(input: string): InstagramProfile | null 
     return null;
   }
 
-  if (segments.length !== 1) return null;
-  return normalizeUsername(segments[0]);
+  if (segments.length === 1) {
+    return normalizeUsername(segments[0]);
+  }
+
+  if (segments.length === 2 && segments[0].toLowerCase() === '_u') {
+    return normalizeUsername(segments[1]);
+  }
+
+  return null;
 }
 
 export function normalizeUsername(input: string): InstagramProfile | null {
@@ -87,8 +109,10 @@ export function extractInstagramProfile(input: string): InstagramProfile | null 
   const direct = normalizeInstagramInput(trimmed);
   if (direct) return direct;
 
-  const matches = trimmed.match(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s<>"']+/gi);
-  if (!matches) return null;
+  const webMatches = trimmed.match(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s<>"']+/gi) ?? [];
+  const deepLinkMatches = trimmed.match(/(?:instagram|ig):\/\/[^\s<>"']+/gi) ?? [];
+  const matches = [...webMatches, ...deepLinkMatches];
+  if (matches.length === 0) return null;
 
   for (const match of matches) {
     const cleaned = match.replace(/[),.;!?]+$/, '');
