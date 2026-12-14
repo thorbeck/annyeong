@@ -3,11 +3,14 @@ import '@thorbeck/embla/tokens.css';
 import './styles.css';
 
 import QRCode from 'qrcode';
-import { EmblaButton, embla } from '@thorbeck/embla';
-import { extractInstagramProfile, normalizeInstagramInput, type InstagramProfile } from './instagram';
+import { EmblaButton, EmblaIcon, embla, setIconRegistry } from '@thorbeck/embla';
+import { iconRegistry } from 'virtual:embla-icons';
+import { extractInstagramProfile, normalizeInstagramInput, type InstagramProfile } from './providers/instagram';
 import { loadProfile, removeProfile, saveProfile } from './storage';
 
 embla.register(EmblaButton);
+setIconRegistry(iconRegistry);
+embla.register(EmblaIcon);
 
 const appElement = document.querySelector<HTMLElement>('#app');
 if (!appElement) throw new Error('Application root is missing.');
@@ -64,23 +67,6 @@ function consumeShareParameters(): void {
 
 consumeShareParameters();
 
-function instagramIcon(): string {
-  return `
-    <svg class="platform-icon" viewBox="0 0 512 512" role="img" aria-label="Instagram">
-      <defs>
-        <linearGradient id="icon-gradient" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#ffd600"/>
-          <stop offset=".45" stop-color="#ff2d55"/>
-          <stop offset="1" stop-color="#833ab4"/>
-        </linearGradient>
-      </defs>
-      <rect width="512" height="512" rx="112" fill="url(#icon-gradient)"/>
-      <rect x="118" y="118" width="276" height="276" rx="76" fill="none" stroke="#fff" stroke-width="32"/>
-      <circle cx="256" cy="256" r="68" fill="none" stroke="#fff" stroke-width="32"/>
-      <circle cx="345" cy="166" r="18" fill="#fff"/>
-    </svg>`;
-}
-
 function emblaButton(label: string, variant: 'primary' | 'secondary' | 'danger' = 'secondary'): HTMLElement {
   const button = document.createElement('embla-button');
   button.setAttribute('variant', variant);
@@ -128,7 +114,7 @@ async function renderProfile(): Promise<void> {
   app.innerHTML = `
     <section class="app-shell">
       <article class="card" aria-labelledby="profile-heading">
-        ${instagramIcon()}
+        <embla-icon name="brand-instagram" aria-label="Instagram"></embla-icon>
         <h1 id="profile-heading" class="username">@${escapeHtml(profile.username)}</h1>
         <img class="qr-image" alt="QR code for @${escapeHtml(profile.username)} on Instagram" />
         <div class="actions">
@@ -230,7 +216,7 @@ function renderSetup(): void {
   app.innerHTML = `
     <section class="app-shell">
       <article class="card" aria-labelledby="setup-heading">
-        ${instagramIcon()}
+        <embla-icon name="brand-instagram" aria-label="Instagram"></embla-icon>
         <h1 id="setup-heading">${profile ? 'Edit Instagram profile' : 'Add Instagram profile'}</h1>
         <form class="form" id="profile-form" novalidate>
           <div class="field">

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { normalizeInstagramInput } from './instagram';
-import { isProfileRecord, loadProfile, removeProfile, saveProfile, PROFILE_STORAGE_KEY } from './storage';
+import { normalizeInstagramInput } from '../src/providers/instagram';
+import { isProfileRecord, loadProfile, removeProfile, saveProfile, PROFILE_STORAGE_KEY } from '../src/storage';
 
 class MemoryStorage implements Storage {
   private values = new Map<string, string>();

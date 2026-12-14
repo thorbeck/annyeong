@@ -1,4 +1,4 @@
-import { normalizeInstagramInput, type InstagramProfile } from './instagram';
+import { normalizeInstagramInput, type InstagramProfile } from './providers/instagram';
 
 export const PROFILE_STORAGE_KEY = 'annyeong.profile.v1';
 

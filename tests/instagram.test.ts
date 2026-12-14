@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { extractInstagramProfile, normalizeInstagramInput } from './instagram';
+import { extractInstagramProfile, normalizeInstagramInput } from '../src/providers/instagram';
 
 describe('normalizeInstagramInput', () => {
   test.each([
